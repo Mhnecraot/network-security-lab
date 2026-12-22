@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff3dc" />
+    <meta
+      name="description"
+      content="请求，请出示！— 一个把 HTTP 请求当成访客的安全互动游戏。看懂 SQL 注入、XSS、目录穿越、越权访问、CSRF 等请求，决定放行还是拦下。"
+    />
+    <title>请求，请出示！· 数据俱乐部门禁实验</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-grain" aria-hidden="true"></div>
+    <div class="hero-confetti" aria-hidden="true">
+      <span class="confetti confetti--one">+</span>
+      <span class="confetti confetti--two">✦</span>
+      <span class="confetti confetti--three">×</span>
+      <span class="confetti confetti--four">●</span>
+    </div>
+    <div class="side-scribble side-scribble--left" aria-hidden="true">REQUEST, PLEASE! · DATA CLUB · DOOR 01</div>
+    <div class="side-scribble side-scribble--right" aria-hidden="true">NOT EVERY WEIRD CHARACTER IS A BAD GUY.</div>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="请求，请出示！首页">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="14" fill="#1a1424"/>
+          <g transform="rotate(-8 24 24)">
+            <rect x="10" y="14" width="28" height="21" rx="6" fill="#ffd04d" stroke="#fff4df" stroke-width="2"/>
+            <path d="m16 24 5 5 11-11" fill="none" stroke="#1a1424" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <circle cx="37" cy="11" r="4.2" fill="#ff5597"/>
+        </svg>
+        <span class="brand-copy"><strong>守门人</strong><small>REQUEST, PLEASE!</small></span>
+      </a>
+      <div class="club-pill"><i aria-hidden="true"></i>数据俱乐部 · 门禁实验中</div>
+      <nav class="topbar-nav" aria-label="页面导航">
+        <button class="top-link" id="manualBtn" type="button">上岗手册 <span aria-hidden="true">?</span></button>
+        <a class="top-link top-link--source" href="https://github.com/Mhnecraot/network-security-lab">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-main">
+          <p class="hero-kicker"><span>SECURITY LAB 002</span> HTTP REQUESTS AT THE DOOR</p>
+          <h1 id="heroTitle">请求，<em>请出示！</em></h1>
+        </div>
+        <div class="hero-side">
+          <p>每个 HTTP 请求都是一位访客。你的工作不是看见奇怪字符就拉警报，而是读懂它、判断它，再盖章。</p>
+          <div class="hero-facts"><span><b>14</b> 位访客</span><span><b>1</b> 扇门</span><span><b>0</b> 个真实系统被连接</span></div>
+        </div>
+      </section>
+
+      <section class="gate-desk" aria-label="数据俱乐部门禁实验">
+        <div class="gate-stage">
+          <header class="queue-bar">
+            <span class="eyebrow">TONIGHT'S QUEUE</span>
+            <div class="queue-dots" id="queueDots" aria-hidden="true"></div>
+            <span class="queue-count" id="queueCount">访客 01 / 14</span>
+          </header>
+          <article class="visitor-card" id="visitorCard"></article>
+          <section class="verdict-panel" id="verdictPanel" aria-live="polite" hidden></section>
+        </div>
+
+        <aside class="side-panel" aria-label="守门值班记录">
+          <p class="side-kicker">DOOR LOG · 值班记录</p>
+          <div class="score-display"><span>守门分</span><div><strong id="scoreValue">0</strong><small>/ <span id="scoreMax">140</span></small></div></div>
+          <div class="stat-row">
+            <div><strong id="correctCount">0</strong><span>看对</span></div>
+            <div><strong id="wrongCount">0</strong><span>误判</span></div>
+            <div><strong id="streakCount">0</strong><span>连对</span></div>
+          </div>
+          <div class="door-rules">
+            <h2>门口三条铁律</h2>
+            <ol class="rule-list">
+              <li><b>先读上下文。</b>同一个单引号，在姓氏里和在 SQL 里是两回事。</li>
+              <li><b>编码不是免罪符。</b>看到 % 先解码；但别把正常中文当成攻击。</li>
+              <li><b>安全不是拒绝一切。</b>只拦该拦的，才能让好人安心敲门。</li>
+            </ol>
+          </div>
+          <blockquote class="side-quote">“你放行的，是正常生活；<br />你拦下的，是别人的风险。”</blockquote>
+        </aside>
+      </section>
+
+      <section class="defense-deck" aria-labelledby="deckTitle">
+        <header class="deck-head">
+          <div><p class="section-kicker">THE SECURITY BIT</p><h2 id="deckTitle">守门，不是把所有访客都当坏人。</h2></div>
+          <p>原来那份渗透测试报告里，SQL 注入、XSS、DDoS 都只停留在“演示攻击”。这一次，我们把镜头转到门口：真正的安全，是看懂请求、理解上下文，再用对的防线保护正常人。</p>
+        </header>
+        <div class="deck-grid">
+          <article class="deck-card deck-card--yellow">
+            <span class="deck-no">01</span>
+            <h3>输入 ≠ 意图</h3>
+            <p>O'Brien 教授的单引号、选课同学的一长串百分号编码都只是普通文本。特殊字符不是原罪，脱离上下文的一刀切才是。</p>
+          </article>
+          <article class="deck-card deck-card--pink">
+            <span class="deck-no">02</span>
+            <h3>编码 ≠ 免罪符</h3>
+            <p>把 ../ 写成 %2e%2e%2f，把 ' 写成 %27，恶意并不会消失。安全校验要先正确解码，再做语义和权限判断。</p>
+          </article>
+          <article class="deck-card deck-card--blue">
+            <span class="deck-no">03</span>
+            <h3>修在服务器，不是只堵门口</h3>
+            <p>参数化查询挡住 SQL 注入，输出编码与 CSP 防 XSS，归属校验防 IDOR，CSRF Token 防伪造。门卫很重要，锁也很重要。</p>
+          </article>
+        </div>
+        <div class="defense-tags" aria-label="今晚出现的防线">
+          <span class="tags-label">今晚出镜的防线</span>
+          <span class="defense-tag">参数化查询</span><span class="defense-tag">输出编码 + CSP</span><span class="defense-tag">路径白名单</span><span class="defense-tag">限流 + MFA</span><span class="defense-tag">对象归属校验</span><span class="defense-tag">RBAC 最小权限</span><span class="defense-tag">CSRF Token + SameSite</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>请求，请出示！© 2026 Mhnecraot · 一个关于“看懂再判断”的虚构安全游戏。</span>
+      <span>纯前端 · 无依赖 · 无追踪 · <a href="https://github.com/Mhnecraot/network-security-lab">源代码</a></span>
+    </footer>
+
+    <dialog class="manual-dialog" id="manualDialog" aria-labelledby="manualTitle">
+      <div class="manual-paper">
+        <button class="dialog-close" id="manualClose" type="button" aria-label="关闭上岗手册">×</button>
+        <p class="section-kicker">BOUNCER'S HANDBOOK</p>
+        <h2 id="manualTitle">欢迎上岗，<br />今晚的门归你管。</h2>
+        <ol class="manual-list">
+          <li><b>读一读访客卡。</b>上面有访客的名字、来意和 HTTP 请求长什么样。别只看表情，先看请求和上下文。</li>
+          <li><b>做决定：请进，还是拦下？</b>每张卡只有一次判断机会。答对 +10 分；答错不扣分，但会少一次看对的机会，并看到完整解释。</li>
+          <li><b>认识每一种套路。</b>今晚会出现正常请求、SQL 注入、XSS、目录穿越、暴力破解、越权访问与 CSRF。不是所有带着特殊字符的访客都是坏人，也不是所有看起来很客气的请求都安全。</li>
+          <li><b>拿到守门鉴定。</b>14 位访客之后，按守门分、误判数和最长连对给你一个称号。可以复制成绩单，也可以再守一晚冲满分 140。</li>
+        </ol>
+        <p class="manual-note">这是一个纯虚构的防守向科普游戏，所有域名、请求和访客都是模拟的，页面不会发出任何真实攻击请求。现实中的安全测试请只在获得明确授权的系统上进行。</p>
+        <button class="manual-ok" id="manualCloseBottom" type="button">手册读完了，请第一位进来</button>
+      </div>
+    </dialog>
+
+    <dialog class="report-dialog" id="reportDialog" aria-labelledby="reportTitle"></dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

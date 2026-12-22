@@ -1,0 +1,11 @@
+{
+  "name": "network-security-lab",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "请求，请出示！— a playful HTTP request bouncer game about security judgement.",
+  "scripts": {
+    "test": "node tests/game.test.js"
+  },
+  "license": "MIT"
+}
